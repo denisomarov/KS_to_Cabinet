@@ -49,12 +49,12 @@ def process_with_openpyxl(uploaded_file, sheet_name):
         df = df.loc[(df['Куда'] != '')]
         df = df.loc[(df['Откуда'] != '')]
 
-        # Очистка повторяющихся значений столбца Откуда
-        df.drop_duplicates(subset=['Откуда'], inplace=True)
-
-        # Сборка таблицы
+       # Сборка таблицы
         df = pd.concat([df, df_a])
         df = pd.concat([df, df_b])
+
+        # Очистка повторяющихся значений столбца Откуда
+        df.drop_duplicates(subset=['Откуда'], inplace=True)
 
         # Смена названий и порядка следования столбцов
         df = pd.DataFrame({'Строка': df.index, 'Номер шкафа': df['Куда'], 'Название шкафа': df['Откуда']})
